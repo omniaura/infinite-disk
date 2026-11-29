@@ -35,6 +35,7 @@ Platform-optional dependencies may be listed only when installed on the generati
 @earendil-works/pi-telemetry@1.3.0 | MIT | git+https://github.com/earendil-works/pi.git
 @earendil-works/pi-tui@1.3.0 | MIT | git+https://github.com/earendil-works/pi.git
 @google/genai@2.21.0 | Apache-2.0 | https://github.com/googleapis/js-genai.git
+@isaacs/nonrecursive-glob-match@1.1.0 | BlueOak-1.0.0 | https://www.npmjs.com/package/@isaacs/nonrecursive-glob-match
 @protobufjs/aspromise@1.1.2 | BSD-3-Clause | https://github.com/dcodeIO/protobuf.js.git
 @protobufjs/base64@1.1.2 | BSD-3-Clause | https://github.com/dcodeIO/protobuf.js.git
 @protobufjs/codegen@2.0.5 | BSD-3-Clause | https://github.com/dcodeIO/protobuf.js.git
@@ -94,7 +95,7 @@ jws@4.0.1 | MIT | git://github.com/brianloveswords/node-jws.git
 long@5.3.2 | Apache-2.0 | https://github.com/dcodeIO/long.js.git
 lru-cache@11.4.0 | BlueOak-1.0.0 | git+ssh://git@github.com/isaacs/node-lru-cache.git
 marked@18.0.11 | MIT | git+https://github.com/markedjs/marked.git
-minimatch@10.2.6 | BlueOak-1.0.0 | git@github.com:isaacs/minimatch
+minimatch@11.0.1 | BlueOak-1.0.0 | git@github.com:isaacs/minimatch
 ms@2.1.3 | MIT | vercel/ms
 node-domexception@1.0.0 | MIT | git+https://github.com/jimmywarting/node-domexception.git
 node-fetch@3.3.2 | MIT | https://github.com/node-fetch/node-fetch.git
