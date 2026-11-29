@@ -19,16 +19,47 @@ type Location struct {
 
 // Named layouts are roots only, never deletion permission. Session/history
 // directories are deliberately not mistaken for disposable worktrees.
+var agentWorktreeLayouts = []struct{ provider, path string }{
+	{"Claude Code", ".claude/worktrees"}, {"Codex", ".codex/worktrees"}, {"Cursor", ".cursor/worktrees"},
+	{"Grok", ".grok/worktrees"}, {"Grok Bot", ".grokbot/worktrees"}, {"T3 Code", ".t3/worktrees"},
+	{"Emdash", "emdash/worktrees"}, {"Emdash", ".emdash/worktrees"},
+}
+
 func providerLocations(home string) []Location {
 	var rows []Location
-	for _, item := range []struct{ provider, path string }{
-		{"Claude Code", ".claude/worktrees"}, {"Codex", ".codex/worktrees"}, {"Cursor", ".cursor/worktrees"},
-		{"Grok", ".grok/worktrees"}, {"Grok Bot", ".grokbot/worktrees"}, {"T3 Code", ".t3/worktrees"},
-		{"Emdash", "emdash/worktrees"}, {"Emdash", ".emdash/worktrees"},
-	} {
+	for _, item := range agentWorktreeLayouts {
 		rows = append(rows, Location{Provider: item.provider, Path: filepath.Join(home, item.path)})
 	}
 	return rows
+}
+
+// AgentWorktreeRoots lists the official coding-app worktree roots under home.
+// They are discovery scope for new configurations, never deletion permission.
+func AgentWorktreeRoots(home string) []string {
+	var roots []string
+	for _, item := range agentWorktreeLayouts {
+		roots = append(roots, filepath.Join(home, item.path))
+	}
+	return roots
+}
+
+// WithAgentWorktreeRoots appends the official agent worktree roots that the
+// explicit roots do not already cover, preserving the explicit roots' order.
+func WithAgentWorktreeRoots(explicit []string, home string) []string {
+	out := append([]string{}, explicit...)
+	for _, root := range AgentWorktreeRoots(home) {
+		covered := false
+		for _, prior := range out {
+			if within(prior, root) {
+				covered = true
+				break
+			}
+		}
+		if !covered {
+			out = append(out, root)
+		}
+	}
+	return out
 }
 
 func locationProvider(path string) string {

@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -117,5 +118,18 @@ func TestMinimalRootsAndDiscoveryCoverage(t *testing.T) {
 	}
 	if len(p.Candidates) != 1 || p.DiscoveredProjects != 1 || !p.DiscoveryComplete {
 		t.Fatal("incorrect coverage", p.DiscoveredProjects, p.DiscoveryComplete, len(p.Candidates))
+	}
+}
+
+func TestDefaultConfigIncludesEveryOfficialAgentWorktreeRoot(t *testing.T) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	roots := DefaultConfig().Roots
+	for _, row := range providerLocations(home) {
+		if !slices.Contains(roots, row.Path) {
+			t.Fatal("default config misses official location", row.Provider, row.Path)
+		}
 	}
 }

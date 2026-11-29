@@ -17,13 +17,9 @@ func DefaultConfig() Config {
 	return Config{Version: ProtocolVersion, StateDir: state, IdleDays: 7, MinFreeGiB: 100,
 		MinFreePercent: 15, PollSeconds: 60, AuditMinutes: 60, PeriodicHours: 24,
 		MaxProjects: 500, MaxDepth: 7, AgentModel: "openai/gpt-4.1-mini",
-		AllowedRemoteHosts: []string{"github.com"}, Roots: []string{
+		AllowedRemoteHosts: []string{"github.com"}, Roots: WithAgentWorktreeRoots([]string{
 			filepath.Join(home, "code"), filepath.Join(home, "projects"),
-			filepath.Join(home, ".codex", "worktrees"), filepath.Join(home, ".cursor", "worktrees"),
-			filepath.Join(home, ".t3", "worktrees"),
-			filepath.Join(home, ".grok", "worktrees"), filepath.Join(home, ".grokbot", "worktrees"),
-			filepath.Join(home, "emdash", "worktrees"), filepath.Join(home, ".emdash", "worktrees"),
-		}}
+		}, home)}
 }
 
 func DefaultConfigPath() string {

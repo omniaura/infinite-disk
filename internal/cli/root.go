@@ -321,6 +321,7 @@ func New(version string) *cobra.Command {
 	configuration := &cobra.Command{Use: "config", Short: "Initialize or inspect explicit discovery and safety settings"}
 	root.AddCommand(configuration)
 	var roots []string
+	var onlyRoots bool
 	var idleDays int
 	initConfig := &cobra.Command{Use: "init", Short: "Create a private report-only configuration", RunE: func(cmd *cobra.Command, _ []string) error {
 		if _, err := os.Lstat(configPath); err == nil {
@@ -329,6 +330,10 @@ func New(version string) *cobra.Command {
 		c := disk.DefaultConfig()
 		if len(roots) > 0 {
 			c.Roots = roots
+			if !onlyRoots {
+				home, _ := os.UserHomeDir()
+				c.Roots = disk.WithAgentWorktreeRoots(roots, home)
+			}
 		}
 		c.IdleDays = idleDays
 		if err := disk.SaveConfig(configPath, c); err != nil {
@@ -340,7 +345,8 @@ func New(version string) *cobra.Command {
 		fmt.Fprintf(cmd.OutOrStdout(), "Saved report-only configuration: %s\n", configPath)
 		return nil
 	}}
-	initConfig.Flags().StringArrayVar(&roots, "root", nil, "Explicit project-parent directory; repeat for multiple roots")
+	initConfig.Flags().StringArrayVar(&roots, "root", nil, "Explicit project-parent directory; repeat for multiple roots (official agent worktree roots are kept)")
+	initConfig.Flags().BoolVar(&onlyRoots, "only-roots", false, "Use exactly the --root directories, without the official agent worktree roots")
 	initConfig.Flags().IntVar(&idleDays, "idle-days", 7, "Minimum source inactivity before a project may be reviewed for removal")
 	configuration.AddCommand(initConfig, &cobra.Command{Use: "show", RunE: func(cmd *cobra.Command, _ []string) error {
 		e, err := load()

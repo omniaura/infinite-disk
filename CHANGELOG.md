@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `config init --root DIR` keeps the official agent worktree roots (`~/.claude`,
+  `~/.codex`, `~/.cursor`, `~/.t3`, Grok, Grok Bot and Emdash worktrees) next to
+  the explicit roots instead of replacing them; `--only-roots` restores the
+  exact-roots behaviour. `~/.claude/worktrees` joins the default roots.
 - `recovery verify` proves which recovery bundles are fully covered by durable
   remote refs (default branch, tags, PR heads, `infinite-disk/recovery/*`), and
   `recovery prune` re-proves and deletes only those, writing restore receipts
