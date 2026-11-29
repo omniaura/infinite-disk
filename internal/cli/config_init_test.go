@@ -50,6 +50,14 @@ func TestConfigInitKeepsOfficialAgentWorktreeRoots(t *testing.T) {
 		t.Fatal("--only-roots widened discovery", only.Roots)
 	}
 
+	cmd := New("test")
+	cmd.SetOut(&bytes.Buffer{})
+	cmd.SetErr(&bytes.Buffer{})
+	cmd.SetArgs([]string{"--config", filepath.Join(home, "d.json"), "config", "init", "--only-roots"})
+	if cmd.Execute() == nil {
+		t.Fatal("--only-roots without --root saved the default roots")
+	}
+
 	// An explicit root that already covers an agent root is not duplicated.
 	t3 := filepath.Join(home, ".t3")
 	covered := runConfigInit(t, filepath.Join(home, "c.json"), "--root", t3)

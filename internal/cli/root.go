@@ -327,11 +327,17 @@ func New(version string) *cobra.Command {
 		if _, err := os.Lstat(configPath); err == nil {
 			return errors.New("configuration already exists; edit it explicitly")
 		}
+		if onlyRoots && len(roots) == 0 {
+			return errors.New("--only-roots requires at least one --root")
+		}
 		c := disk.DefaultConfig()
 		if len(roots) > 0 {
 			c.Roots = roots
 			if !onlyRoots {
-				home, _ := os.UserHomeDir()
+				home, err := os.UserHomeDir()
+				if err != nil || !filepath.IsAbs(home) {
+					return errors.New("cannot find the home directory for agent worktree roots; pass --only-roots to use exactly the --root directories")
+				}
 				c.Roots = disk.WithAgentWorktreeRoots(roots, home)
 			}
 		}
